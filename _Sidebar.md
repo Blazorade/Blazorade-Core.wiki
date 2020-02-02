@@ -2,5 +2,5 @@
 
 - [Home](Home)
 - Components
-  - [ComponentReconnectModal](Components/Server/ComponentReconnectModal)
-  - [BlazoradeComponentBase](Components/BlazoradeComponentBase)
+  - [ComponentReconnectModal](ComponentReconnectModal)
+  - [BlazoradeComponentBase](BlazoradeComponentBase)
