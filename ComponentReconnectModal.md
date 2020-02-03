@@ -10,6 +10,11 @@ The component is completely rendered during the initial rendering of your applic
 If you customize the different states using the template parameters, you can use whatever markup in those templates, as long as you don't create any interaction in those templates, since the messages are shown in situations where the server is not avialable, so your application cannot render any changes.
 
 
+Inheritance
+-----------
+
+The `ComponentReconnectModal` component is derived from the [`BlazoradeComponentBase`](BlazoradeComponentBase) base class.
+
 Parameters
 ----------
 
