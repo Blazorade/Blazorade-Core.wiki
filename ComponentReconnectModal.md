@@ -18,9 +18,9 @@ Parameters
 |BackdropBackgroundColor|string|The background colour for the backgrop, i.e. the element that covers the entire application UI. The value can be anything that can be assigned to the `background-color` CSS style. The default is `rgba(0, 0, 0, .75)`|
 |ConnectionStateBackgroundColor|string|The background color of the `div` that shows the connection state message. Can be any value that can be assigned to the `background-color` CSS style. The default is `rgba(255, 255, 255, .8)`|
 |ConnectionStatePadding|string|The padding for the `div` that shows the connection state message. Can be any value that can be assigned to the `padding` CSS style. The default is `64px`|
-|ReconnectingTemplate|RenderFragment||
-|ReconnectFailedTemplate|RenderFragment||
-|ReconnectRejectedTemplate|RenderFragment||
+|ReconnectingTemplate|RenderFragment|Allows you to customize the message shown when the server connection has been lost and a reconnect attempt is in progress.|
+|ReconnectFailedTemplate|RenderFragment|Allows you to customize the message shown when a reconnection with the server failed.|
+|ReconnectRejectedTemplate|RenderFragment|Allows you to customize the message shown when a reconnection with the server was rejected.|
 
 
 Examples
