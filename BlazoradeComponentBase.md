@@ -10,6 +10,7 @@ Parameters
 |Name|Type|Description|
 |----|----|-----------|
 |Attributes|IDictionary&lt;string, object&gt;|An attributes dictionary, which is configured to contain all parameters that are not matched by parameters defined on derived component classes. See sample below to see how you use this parameter.|
+|ChildContent|RenderFragment|Enables your components to contain content like HTML markup or other components.|
 
 
 Properties
@@ -67,6 +68,7 @@ Shows how you use the Attributes parameter in your derived class. You can also c
 The sample below shows you how you can add CSS classes in your derived component.
 
 ``` HTML
+@inherits BlazoradeComponentBase
 
 <div @attributes="this.Attributes">
     ...
@@ -87,6 +89,7 @@ The sample below shows you how you can add CSS classes in your derived component
 This sample shows how you can add inline CSS styles to your component.
 
 ``` HTML
+@inherits BlazoradeComponentBase
 
 <div @attributes="this.Attributes">
     ...
@@ -103,5 +106,21 @@ This sample shows how you can add inline CSS styles to your component.
         base.OnParametersSet();
     }
 }
+
+```
+
+
+### Child content
+Shows you how you can support child content in your component.
+
+``` HTML
+@inherits BlazoradeComponentBase
+
+<div @attributes="this.Attributes">
+    <div class="some-class"></div>
+    <div class="content-container">
+        @this.ChildContent
+    </div>
+</div>
 
 ```
