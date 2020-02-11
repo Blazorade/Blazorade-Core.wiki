@@ -18,8 +18,10 @@ Properties
 
 |Name|Type|Description|
 |----|----|-----------|
+|Attributes|IDictionary&lt;string, object&gt;|A dictionary that holds all attributes defined on the component. This dictionary will also capture any attribute specified on the element in markup that is not matched by a defined parameter.|
+|ChildContent|RenderFragment|Enables the component to have child content.|
 |Classes|IReadOnlyCollection&lt;string&gt;|A read-only collection of all classes that have been defined on the component. Use the `AddClass` and `RemoveClass` methods to work with classes.|
-|Styles|IReadOnlyDictionary&lt;string, string&gt;||
+|Styles|IReadOnlyDictionary&lt;string, string&gt;|A read-only dictionary that you can use to add inline CSS styles to the component. Use the `AddStyle` and `RemoveStyle` methods to work with inline styles.|
 
 
 Methods
@@ -36,6 +38,18 @@ Adds one or more CSS classes to the element. All classes added to the element wi
 
 ### `protected BlazoradeComponentBase AddStyle(string styleName, string value)`
 Adds an inline CSS style on the element. The added styles will be rendered in the `style` attribute.
+
+
+### `protected BlazoradeComponentBase RemoveAttribute(string name)`
+Removes the attribute with the given `name` if it exists.
+
+
+### `protected BlazoradeComponentBase RemoveClass(string className)`
+Removes the class specified in `className` from the classes collection if it exists.
+
+
+### `protected BlazoradeComponentBase RemoveStyle(string styleName)`
+Removes the style specified by `styleName` if it exists.
 
 
 Examples
