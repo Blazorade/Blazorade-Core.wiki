@@ -7,7 +7,7 @@ This component is used to customize the messages that are shown in your Blazor S
 
 The component is completely rendered during the initial rendering of your application, so you can simply add the component to the root component `App` in your Blazor server application, as demonstrated in this [sample application](https://github.com/Blazorade/Blazorade-Core/blob/master/ServerApp/App.razor).
 
-If you customize the different states using the template parameters, you can use whatever markup in those templates, as long as you don't create any interaction in those templates, since the messages are shown in situations where the server is not avialable, so your application cannot render any changes.
+If you customize the different states using the template parameters, you can use whatever markup in those templates, as long as you don't create any interaction in those templates, since the messages are shown in situations where the server is not available, so your application cannot render any changes.
 
 
 Inheritance
