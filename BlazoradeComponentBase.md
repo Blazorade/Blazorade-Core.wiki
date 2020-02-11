@@ -18,8 +18,6 @@ Properties
 
 |Name|Type|Description|
 |----|----|-----------|
-|Attributes|IDictionary&lt;string, object&gt;|A dictionary that holds all attributes defined on the component. This dictionary will also capture any attribute specified on the element in markup that is not matched by a defined parameter.|
-|ChildContent|RenderFragment|Enables the component to have child content.|
 |Classes|IReadOnlyCollection&lt;string&gt;|A read-only collection of all classes that have been defined on the component. Use the `AddClass` and `RemoveClass` methods to work with classes.|
 |Styles|IReadOnlyDictionary&lt;string, string&gt;|A read-only dictionary that you can use to add inline CSS styles to the component. Use the `AddStyle` and `RemoveStyle` methods to work with inline styles.|
 
