@@ -15,6 +15,7 @@ Inheritance
 
 The `ComponentReconnectModal` component is derived from the [`BlazoradeComponentBase`](BlazoradeComponentBase) base class.
 
+
 Parameters
 ----------
 
