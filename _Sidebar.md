@@ -3,8 +3,12 @@
 - [Home](Home)
 
 #### Components
-- [ComponentReconnectModal](ComponentReconnectModal)
 - [BlazoradeComponentBase](BlazoradeComponentBase)
+- [Redirect](Redirect)
+
+
+#### For Blazor Server
+- [ComponentReconnectModal](ComponentReconnectModal)
 
 
 #### Links
