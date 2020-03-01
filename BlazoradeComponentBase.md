@@ -10,7 +10,10 @@ Parameters
 |Name|Type|Description|
 |----|----|-----------|
 |Attributes|IDictionary&lt;string, object&gt;|An attributes dictionary, which is configured to contain all parameters that are not matched by parameters defined on derived component classes. See sample below to see how you use this parameter.|
+|AttributeBuilder|[IAttributeBuilder](IAttributeBuilder)|An attribute builder implementation that the component uses to build attributes for the element.|
 |ChildContent|RenderFragment|Enables your components to contain content like HTML markup or other components.|
+|ClassBuilder|[IClassBuilder](IClassBuilder)|A class builder implementation that the component uses to produce class names to specify on the resulting HTML element when rendering the component.|
+|StyleBuilder|[IStyleBuilder](IStyleBuilder)|A style builder implementation that the component uses to produce inline CSS styles to add to the resulting HTML element when rendering the component.|
 
 
 Properties
