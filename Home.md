@@ -1,6 +1,5 @@
 The **Blazorade.Core** library provides functionality that is shared across all Blazorade libraries.
 
-
 Getting Started
 ---------------
 
