@@ -3,18 +3,24 @@
 - [Home](Home)
 
 #### Components
+
 - [BlazoradeComponentBase](BlazoradeComponentBase)
 - [Redirect](Redirect)
 
-
 #### For Blazor Server
+
 - [ComponentReconnectModal](ComponentReconnectModal)
 
+#### Interop
 
-### Misc
+- [DotNetInstanceCallbackHandler](DotNetInstanceCallbackHandler)
+- [DotNetInstanceMethod](DotNetInstanceMethod)
+
+#### Misc
+
 - [Builders](Builders)
 
-
 #### Links
+
 - [Nuget](https://www.nuget.org/packages/Blazorade.Core)
 - [Source Code](https://github.com/Blazorade/Blazorade-Core)
