@@ -1,6 +1,6 @@
 # DotNetInstanceCallbackHandler Class
 
-This class is designed to support advanced interop scenarios combining calling JavaScript functions from .NET with calling .NET methods from JavaScript. For instance, if you want to leverage a JavaScript library that returns its data using callback methods, then this class will help you a lot.
+This class is designed to support advanced interop scenarios combining calling JavaScript functions from .NET with calling .NET methods from JavaScript. For instance, if you want to leverage a JavaScript library that returns its data using callback methods or `Promise` objects, then this class will help you a lot.
 
 ## Inheritance
 
