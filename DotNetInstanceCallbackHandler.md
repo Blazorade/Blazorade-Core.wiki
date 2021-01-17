@@ -8,9 +8,70 @@ This class is designed to support advanced interop scenarios combining calling J
 
 > **Please note!** The `DotNetInstanceCallbackHandler` class implements the `IDisposable` interface, you need to dispose of the object instance when you are done with it to prevent memory leaks and other unwanted side effects.
 
-## Example
+## Examples
 
-The code sample below demonstrates how you use the `DotNetInstanceCallbackHandler` class in your own code. The JavaScript code is simplified as much as possible to give a better overview, and just uses the `setTimeout()` function where the callback back to .NET is called after the timeout has elapsed.
+### Using IJSRuntime
+
+This sample shows you have you can benefit from the `DotNetInstanceCallbackHandler` class in a more traditional way where you have plain JavaScript functions that you invoke from your .NET code using an implementation of the [`IJSRuntime`](https://docs.microsoft.com/dotnet/api/microsoft.jsinterop.ijsruntime) interface.
+
+This requires that you have added a script reference to all script files you need to your page template. This is normally done in Blazor Server applications to `Pages/_Host.cshtml`, and to `wwwroot/index.html` in Blazor WebAssembly applications.
+
+First, we'll take a look at the JavaScript.
+
+``` JavaScript
+function getDelayedData(args) {
+    setTimeout(() => {
+        args.successCallback.target
+            .invokeMethodAsync(
+                args.successCallback.methodName,
+                args.data.data
+            );
+    }, 500);
+}
+```
+
+Here, we simulate using libraries that require callbacks by using the `setTimeout()` function. The success callback will be called when the timeout has elapsed.
+
+The data that we pass as argument to the callback is just something that we sent from our .NET code. Typically, that would be something that the library you use would return to the callback that we sent to the `setTimeout()` function in the sample above.
+
+Then, in your Blazor application, you write something like this.
+
+``` Razor
+@page "/callbacks"
+@inject IJSRuntime jsRuntime
+
+@code{
+
+    [Parameter]
+    public string Data { get; set; }
+
+
+    private async Task ButtonClickHandlerAsync(MouseEventArgs args)
+    {
+        this.Data = null;
+        var input = new Dictionary<string, object>
+        {
+            { "data", Guid.NewGuid() }
+        };
+
+        using (var handler = new DotNetInstanceCallbackHandler<string>(this.jsRuntime, "getDelayedData", input))
+        {
+            this.Data = await handler.GetResultAsync();
+            this.StateHasChanged();
+        }
+    }
+}
+<button @onclick="this.ButtonClickHandlerAsync">Click to get data</button>
+<p>
+    Data: @this.Data
+</p>
+```
+
+Here, we just generate a new Guid that we pass to the JavaScript function, and then display it when it is returned back to our .NET code. In a real-world scenario you would of course use something else as input and get something else back. This is just a simple example to demonstrate how the `DotNetInstanceCallbackHandler` class works.
+
+### Using Imported JavaScript Module
+
+The code sample below demonstrates how you use the `DotNetInstanceCallbackHandler` class in your own code with an imported JavaScript module. The JavaScript code is simplified as much as possible to give a better overview, and just uses the `setTimeout()` function where the callback back to .NET is called after the timeout has elapsed.
 
 The JavaScript code then looks like this.
 
