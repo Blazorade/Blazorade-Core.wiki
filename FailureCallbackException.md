@@ -14,4 +14,4 @@ The exception class that is used when a failure callback method is called from y
 
 ## Samples
 
-See [`DotNetInstanceCallbackHandler`](DotNetInstanceCallbackHandler) for detailed examples.
+See [`DotNetInstanceCallbackHandler`](DotNetInstanceCallbackHandler#handling-exceptions) for detailed examples.
