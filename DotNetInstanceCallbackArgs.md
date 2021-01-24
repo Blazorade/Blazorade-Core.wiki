@@ -20,8 +20,8 @@ This arguments object will be serialized to the following JSON before sending it
 
 ``` JSON
 {
-    successCallback: { ... },
-    failureCallback: { ... },
-    data: { ... }
+    successCallback: { },
+    failureCallback: { },
+    data: { }
 }
 ```
