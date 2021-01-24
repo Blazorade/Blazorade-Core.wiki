@@ -156,4 +156,67 @@ The `GetHandlerAsync` and `GetJsModuleAsync` methods are just helper methods tha
 
 The real action happens in this example in the `OnAfterRenderAsync` method. That method creates an instance of the `DotNetInstanceCallbackHandler<string>` class and then just calls the GetResultAsync() method. That's all. Everything else is taken care of by the `DotNetInstanceCallbackHandler` class.
 
+### Handling Exceptions
+
+The following sample shows you how tyou can use the `DotNetInstanceCallbackHandler` class to handle errors that occur in your JavaScript.
+
+First, the JavaScript implementation.
+
+``` JavaScript
+function doStuff(args) {
+    try {
+        let result = new Date().toLocaleTimeString();
+        // Do something that will produce the result you need.
+
+        args.successCallback.target
+            .invokeMethodAsync(
+                args.successCallback.methodName, 
+                result
+            );
+    }
+    catch(err) {
+        // In case of an exception, we signal that back to
+        // our Blazor code with the failureCallback.
+
+        args.failureCallback.target
+            .invokeMethodAsync(
+                args.failureCallback.methodName,
+                { error: err }
+            );
+    }
+}
+```
+
+Then in your Blazor code you would write something like shown below.
+
+``` C#
+private async Task CallJavaScriptAsync(IJSObjectReference module)
+{
+    // Get the module as shown in the samples above.
+
+    string result = null;
+    var handler = new DotNetInstanceCallbackHandler<string> (
+        module, 
+        "doStuff"
+    );
+
+    try {
+        result = await handler.GetResultAsync();
+    }
+    catch (FailureCallbackException ex) {
+        // An exception will be thrown if your JavaScript
+        // code calls into the failure callback.
+    }
+    finally {
+        // You must make sure that you call the Dispose method
+        // on the handler when you are done with it.
+        handler.Dispose();
+    }
+}
+```
+
+The point to note here is that if your JavaScript code will be calling into the failureCallback method, then that will throw an exception in your Blazor code that you need to catch. The exception that is thrown is always [`FailureCallbackException`](FailureCallbackException). This exception contains the data that your JavaScript code sent to the failure callback.
+
+## Summary
+
 The benefit of using this class over the [`DotNetInstanceMethod`](DotNetInstanceMethod) class is that you don't have to synchronize the execution of the method where you need the data with the method that you specify with the `DotNetInstanceMethod` class and that will be called by your JavaScript code.
