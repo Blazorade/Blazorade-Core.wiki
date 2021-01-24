@@ -14,6 +14,8 @@
 #### Interop
 
 - [DotNetInstanceCallbackHandler](DotNetInstanceCallbackHandler)
+  - [DotNetInstanceCallbackArgs](DotNetInstanceCallbackArgs)
+  - [FailureCallbackException](FailureCallbackException)
 - [DotNetInstanceMethod](DotNetInstanceMethod)
 
 #### Misc
