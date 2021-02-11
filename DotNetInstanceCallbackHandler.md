@@ -199,7 +199,6 @@ private async Task CallJavaScriptAsync(IJSObjectReference module)
         module, 
         "doStuff"
     );
-
     try {
         result = await handler.GetResultAsync();
     }
@@ -216,6 +215,14 @@ private async Task CallJavaScriptAsync(IJSObjectReference module)
 ```
 
 The point to note here is that if your JavaScript code will be calling into the failureCallback method, then that will throw an exception in your Blazor code that you need to catch. The exception that is thrown is always [`FailureCallbackException`](FailureCallbackException). This exception contains the data that your JavaScript code sent to the failure callback.
+
+## Timeout
+
+If your JavaScript function does not call either the `successCallback` or `failureCallback` methods, the `GetResultAsync()` method would never complete. That's why the `GetResultAsync()` method defines the `timeout` argument that specifies the number of milliseconds the method will wait for your JavaScript to call back.
+
+The default is 3000 milliseconds, but you can specify any timeout, as long as you specify a value. If you try to set `timeout` to `null`, it will default to 3000 ms.
+
+If the call times out, the `InteropTimeoutException` exception will be thrown.
 
 ## Summary
 
