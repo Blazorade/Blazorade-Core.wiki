@@ -12,7 +12,7 @@ This class is designed to support advanced interop scenarios combining calling J
 
 ### Using IJSRuntime
 
-This sample shows you have you can benefit from the `DotNetInstanceCallbackHandler` class in a more traditional way where you have plain JavaScript functions that you invoke from your .NET code using an implementation of the [`IJSRuntime`](https://docs.microsoft.com/dotnet/api/microsoft.jsinterop.ijsruntime) interface.
+This sample shows you how you can benefit from the `DotNetInstanceCallbackHandler` class in a more traditional way where you have plain JavaScript functions that you invoke from your .NET code using an implementation of the [`IJSRuntime`](https://docs.microsoft.com/dotnet/api/microsoft.jsinterop.ijsruntime) interface.
 
 This requires that you have added a script reference to all script files you need to your page template. This is normally done in Blazor Server applications to `Pages/_Host.cshtml`, and to `wwwroot/index.html` in Blazor WebAssembly applications.
 
