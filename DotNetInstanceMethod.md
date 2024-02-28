@@ -12,7 +12,7 @@ This class encapsulates a method on a .NET class instance that can be called fro
 
 This sample shows how to use the `DotNetInstanceMethod` class in a Blazor component to call a JavaScript function where you pass in a reference to a method in your .NET code that you want the JavaScript code to call back.
 
-This is useful in scenarios where your JavaScript function cannot directly 
+This is useful in scenarios where your JavaScript function cannot directly return a value from the function call, but calls a JavaScript callback with the response to the original function call. 
 
 There are several such libraries out there. In this sample we use the `setTimeout()` JavaScript function just to keep the example as simple as possible.
 
