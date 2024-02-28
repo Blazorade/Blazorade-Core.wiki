@@ -78,7 +78,7 @@ private Task<IJSObjectReference> GetJsModuleAsync()
 
 Then, using for instance the `<button/>` element you can hook the click event to your click handler above, like this.
 
-``` Razor
+``` HTML
 <button @onclick="this.ButtonClickHandlerAsync">Click to get data</button>
 <p>
     Data: @this.Data
