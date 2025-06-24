@@ -1,5 +1,4 @@
-BlazoradeComponentBase Base Class
-=================================
+# BlazoradeComponentBase Base Class
 
 A base class for creating components for Blazor applications, both server and client (WASM) applications.
 

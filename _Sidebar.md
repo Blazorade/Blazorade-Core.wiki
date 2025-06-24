@@ -18,6 +18,11 @@
   - [FailureCallbackException](FailureCallbackException)
 - [DotNetInstanceMethod](DotNetInstanceMethod)
 
+#### Services
+
+- [BlazoradeLocalizationService](BlazoradeLocalizationService)
+- [BlazoradeScrollService](BlazoradeScrollService)
+
 #### Misc
 
 - [Builders](Builders)
