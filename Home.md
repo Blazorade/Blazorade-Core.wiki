@@ -13,5 +13,6 @@ To make it easy to use the components in the **Blazorade Core** library in your 
 ``` Razor
 @using Blazorade.Core.Components
 @using Blazorade.Core.Components.Builder
+@using Blazorade.Core.Services
 @using Blazorade.Core.Components.Server // Only for Blazor Server applications
 ```
