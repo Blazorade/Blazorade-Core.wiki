@@ -5,6 +5,8 @@ Getting Started
 
 Blazorade.Core is [available on Nuget](https://www.nuget.org/packages/Blazorade.Core), so the easiest way to start using this library is to add it to your application with the package manager.
 
+Version 5.0.0 targets .NET 10. Applications using this version must target .NET 10 or later.
+
 Imports
 -------
 
